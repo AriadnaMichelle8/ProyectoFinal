@@ -11,7 +11,7 @@ COPY package*.json ./
 RUN npm install
 
 # 5. Copiamos el resto del código fuente. Le damos propiedad al usuario 'node'
-COPY --chown=node:node . .
+COPY . .
 
 # 6. SEGURIDAD PRO: Por defecto Docker usa el usuario 'root' (Peligroso). 
 # Cambiamos al usuario 'node' que ya viene en la imagen alpine por seguridad.
@@ -21,4 +21,4 @@ USER node
 EXPOSE 3000
 
 # 8. El comando para arrancar tu app
-CMD ["node", "app.js"]
+CMD ["npm", "start"]
